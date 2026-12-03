@@ -9,6 +9,9 @@ import lotesRoutes from "./routes/lotes.routes.js";
 import perfilRoutes from "./routes/perfil.routes.js";
 import rolesRoutes from "./routes/roles.routes.js";
 import usuariosRoutes from "./routes/usuarios.routes.js";
+import deteccionesRutas from "./routes/detecciones.routes.js";
+import entrenamientosRutas from "./routes/entrenamientos.routes.js";
+
 
 const app = express();
 
@@ -36,6 +39,8 @@ app.use("/usuarios", usuariosRoutes);
 app.use("/roles", rolesRoutes);
 app.use("/perfil", perfilRoutes);
 app.use("/lotes", lotesRoutes);
+app.use("/detecciones", deteccionesRutas);
+app.use("/entrenamientos", entrenamientosRutas);
 
 app.use(rutaNoEncontrada);
 app.use(manejarErrores);
