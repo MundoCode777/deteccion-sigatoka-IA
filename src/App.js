@@ -4,10 +4,12 @@ import { RutaPermiso, RutaProtegida, RutaPublica } from "./components/RutasProte
 import Roles from "./pages/admin/Roles";
 import Usuarios from "./pages/admin/Usuarios";
 import Dashboard from "./pages/Dashboard";
+import Deteccion from "./pages/Deteccion";
 import Login from "./pages/Login";
 import Lotes from "./pages/Lotes";
 import Perfil from "./pages/Perfil";
 import Register from "./pages/Register";
+import Tratamientos from "./pages/Tratamientos";
 
 export default function App() {
   return (
@@ -24,6 +26,14 @@ export default function App() {
 
           <Route element={<RutaPermiso permiso="lotes.ver" />}>
             <Route path="/lotes" element={<Lotes />} />
+          </Route>
+
+          <Route element={<RutaPermiso permiso="detecciones.crear" />}>
+            <Route path="/deteccion" element={<Deteccion />} />
+          </Route>
+
+          <Route element={<RutaPermiso permiso="tratamientos.ver" />}>
+            <Route path="/tratamientos" element={<Tratamientos />} />
           </Route>
 
           <Route element={<RutaPermiso permiso="usuarios.ver" />}>

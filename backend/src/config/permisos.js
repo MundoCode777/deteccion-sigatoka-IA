@@ -10,6 +10,7 @@ export const PERMISOS = {
   "detecciones.crear": "Realizar detecciones",
   "detecciones.ver": "Ver detecciones",
   "tratamientos.registrar": "Registrar tratamientos",
+  "tratamientos.ver": "Ver tratamientos y seguimientos",
   "informes.ver": "Ver informes y estadísticas",
 };
 
@@ -19,5 +20,6 @@ export const PERMISOS_TECNICO = [
   "detecciones.crear",
   "detecciones.ver",
   "tratamientos.registrar",
+  "tratamientos.ver",
   "informes.ver",
 ];

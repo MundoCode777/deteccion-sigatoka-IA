@@ -65,3 +65,55 @@ export const loteSchema = z.object({
     .nullable()
     .optional(),
 });
+
+// ---------- Tratamientos y seguimientos ----------
+
+const uuid = (mensaje) =>
+  z
+    .string({ message: mensaje })
+    .trim()
+    .regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, mensaje);
+
+// Texto opcional: si llega vacío se guarda como null
+const textoOpcional = (max, etiqueta) =>
+  z.preprocess(
+    (v) => (typeof v === "string" && v.trim() === "" ? null : v),
+    z.string().trim().max(max, `${etiqueta} es muy largo`).nullable().optional()
+  );
+
+// Mañana en formato AAAA-MM-DD (margen por diferencia de zona horaria)
+const fechaMaxima = () => {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  return d.toISOString().slice(0, 10);
+};
+
+const fecha = (etiqueta) =>
+  z
+    .string({ message: `Elige la ${etiqueta}` })
+    .regex(/^\d{4}-\d{2}-\d{2}$/, `La ${etiqueta} no es válida`)
+    .refine((v) => !Number.isNaN(Date.parse(v)), `La ${etiqueta} no es válida`)
+    .refine((v) => v <= fechaMaxima(), `La ${etiqueta} no puede ser futura`);
+
+export const tratamientoSchema = z.object({
+  deteccion_id: uuid("El análisis no es válido"),
+  tipo: z.enum(["cirugia", "deshoje", "otro"], { message: "Elige el tipo de tratamiento" }),
+  producto: textoOpcional(120, "El producto"),
+  fecha_aplicacion: fecha("fecha de aplicación"),
+  responsable: z
+    .string({ message: "Escribe el responsable" })
+    .trim()
+    .min(2, "Escribe el nombre del responsable")
+    .max(80, "El nombre del responsable es muy largo"),
+  observaciones: textoOpcional(1000, "El texto de observaciones"),
+});
+
+export const seguimientoSchema = z.object({
+  estado: z.enum(["mejorando", "estable", "empeorando"], { message: "Elige el estado de la planta" }),
+  observaciones: textoOpcional(1000, "El texto de observaciones"),
+  deteccion_id: z.preprocess(
+    (v) => (v === "" ? null : v),
+    uuid("El análisis no es válido").nullable().optional()
+  ),
+  fecha: fecha("fecha del seguimiento").optional(),
+});
