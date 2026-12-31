@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ClipboardCheck,
+  FileDown,
   Leaf,
   LayoutDashboard,
   MapPin,
@@ -19,6 +20,7 @@ const MENU = [
   { to: "/lotes", texto: "Lotes", icon: MapPin, permiso: "lotes.ver" },
   { to: "/deteccion", texto: "Detección", icon: ScanSearch, permiso: "detecciones.crear" },
   { to: "/tratamientos", texto: "Tratamientos", icon: ClipboardCheck, permiso: "tratamientos.ver" },
+  { to: "/exportar", texto: "Exportar", icon: FileDown, permiso: "detecciones.ver" },
   { to: "/admin/usuarios", texto: "Usuarios", icon: Users, permiso: "usuarios.ver" },
   { to: "/admin/roles", texto: "Roles y permisos", icon: ShieldCheck, permiso: "roles.gestionar" },
   { to: "/perfil", texto: "Mi perfil", icon: User },

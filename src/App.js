@@ -5,6 +5,7 @@ import Roles from "./pages/admin/Roles";
 import Usuarios from "./pages/admin/Usuarios";
 import Dashboard from "./pages/Dashboard";
 import Deteccion from "./pages/Deteccion";
+import Exportar from "./pages/Exportar";
 import Login from "./pages/Login";
 import Lotes from "./pages/Lotes";
 import Perfil from "./pages/Perfil";
@@ -34,6 +35,10 @@ export default function App() {
 
           <Route element={<RutaPermiso permiso="tratamientos.ver" />}>
             <Route path="/tratamientos" element={<Tratamientos />} />
+          </Route>
+
+          <Route element={<RutaPermiso permiso="detecciones.ver" />}>
+            <Route path="/exportar" element={<Exportar />} />
           </Route>
 
           <Route element={<RutaPermiso permiso="usuarios.ver" />}>
